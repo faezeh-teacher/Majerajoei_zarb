@@ -1,0 +1,1446 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بازی آموزشی ضرب عدد در کسر - ریاضی چهارم</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --purple: #6C5CE7;
+            --dark: #2D3436;
+            --light: #F7F9FC;
+            --success: #00B894;
+            --danger: #D63031;
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* هدر و نام آموزگار */
+        .top-banner {
+            width: 100%;
+            background: linear-gradient(90deg, var(--purple), #a29bfe);
+            color: white;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+
+        .teacher-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .sound-toggle {
+            background: white;
+            color: var(--purple);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* کانتینر اصلی */
+        .game-container {
+            width: 95%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 20px;
+            margin: 15px auto;
+            box-shadow: var(--card-shadow);
+            border: 4px solid #fff;
+            position: relative;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* صفحه شروع */
+        .welcome-box {
+            text-align: center;
+            padding: 15px 5px;
+        }
+
+        .game-title {
+            font-size: 1.8rem;
+            color: var(--purple);
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0px #dfe6e9;
+        }
+
+        .subtitle {
+            color: #636e72;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero-icons {
+            font-size: 3.5rem;
+            margin: 10px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .input-group {
+            margin: 20px auto;
+            max-width: 350px;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            border: 3px solid var(--secondary);
+            border-radius: 15px;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .name-input:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 10px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary), #ff8e8e);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 5px;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, var(--secondary), #45b7af);
+            box-shadow: 0 5px 15px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-purple {
+            background: linear-gradient(45deg, var(--purple), #8c7ae6);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, #f39c12, #f1c40f);
+            color: var(--dark);
+            box-shadow: 0 5px 15px rgba(241, 196, 15, 0.4);
+        }
+
+        /* نوار وضعیت بازی */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--light);
+            padding: 10px 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #e1e8ed;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stage-pill {
+            background: var(--purple);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .score-pill {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* نمایش کسر ریاضی (خط کسری افقی و چپ به راست) */
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 4px;
+            font-weight: bold;
+            font-size: 1.25rem;
+            line-height: 1.1;
+            direction: ltr;
+        }
+
+        .fraction .num {
+            border-bottom: 2px solid currentColor;
+            padding: 0 6px 2px 6px;
+        }
+
+        .fraction .den {
+            padding: 2px 6px 0 6px;
+        }
+
+        .fraction.small {
+            font-size: 0.95rem;
+            margin: 0 3px;
+        }
+
+        .fraction.small .num {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 4px 1px 4px;
+        }
+
+        .fraction.small .den {
+            padding: 1px 4px 0 4px;
+        }
+
+        /* کانتینر عبارات ریاضی برای چینش چپ به راست */
+        .math-expr {
+            direction: ltr;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            unicode-bidi: embed;
+            flex-wrap: wrap;
+        }
+
+        .math-prompt {
+            background: #fff9db;
+            border: 2px dashed #fcc419;
+            border-radius: 18px;
+            padding: 12px;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        /* استایل مرحله ۱: قورباغه و محور */
+        .pond-area {
+            background: linear-gradient(180deg, #e3fafc 0%, #c5f6fa 100%);
+            border-radius: 20px;
+            padding: 15px 10px;
+            border: 3px solid #66d9e8;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .repeated-addition-box {
+            min-height: 45px;
+            background: white;
+            border-radius: 12px;
+            padding: 6px 12px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 1.1rem;
+            color: var(--purple);
+            border: 1px solid #99e9f2;
+            direction: ltr;
+        }
+
+        .frog-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .control-card {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 2px solid #dee2e6;
+        }
+
+        .counter-btns {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .circle-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: var(--secondary);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* استایل مرحله ۲: کاشی‌کاری و پیتزاسازی */
+        .kitchen-area {
+            background: #fff5f5;
+            border: 3px solid #ffc9c9;
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .palette-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .color-swatch.selected {
+            transform: scale(1.2);
+            border-color: var(--dark);
+        }
+
+        .shape-canvas {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px auto;
+            min-height: 160px;
+        }
+
+        .grid-board {
+            display: grid;
+            gap: 6px;
+            background: #ffe3e3;
+            padding: 10px;
+            border-radius: 15px;
+            border: 3px solid #ffa8a8;
+        }
+
+        .grid-cell {
+            width: 55px;
+            height: 55px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #ced4da;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .equation-builder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            direction: ltr;
+        }
+
+        .num-select {
+            width: 60px;
+            height: 45px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            border: 3px solid var(--purple);
+            border-radius: 12px;
+            background: white;
+            color: var(--purple);
+            direction: ltr;
+        }
+
+        /* مودال درسنامه و بازخورد */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 15px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 25px;
+            max-width: 520px;
+            width: 100%;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 5px solid var(--accent);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .lesson-box {
+            background: #f3f0ff;
+            border-right: 5px solid var(--purple);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: right;
+            margin: 15px 0;
+            line-height: 2;
+            font-size: 0.98rem;
+        }
+
+        .emoji-burst {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* کارنامه نهایی */
+        .report-header {
+            background: linear-gradient(135deg, var(--purple), #4834d4);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-box {
+            background: var(--light);
+            padding: 12px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #dfe6e9;
+        }
+
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--purple);
+        }
+
+        .skill-bar-container {
+            margin: 10px 0;
+            text-align: right;
+        }
+
+        .progress-bg {
+            background: #dfe6e9;
+            height: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            transition: width 0.8s ease;
+        }
+
+        .mistake-list {
+            background: #fff5f5;
+            border: 2px solid #ffa8a8;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: right;
+        }
+
+        .mistake-item {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-right: 4px solid var(--danger);
+        }
+
+        @media (max-width: 500px) {
+            .game-title { font-size: 1.4rem; }
+            .grid-cell { width: 45px; height: 45px; }
+            .top-banner { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- نوار بالای صفحه -->
+    <div class="top-banner">
+        <div class="teacher-badge">👩‍🏫 طراح و آموزگار: فائزه مشرفی</div>
+        <div style="display:flex; gap:8px; align-items:center;">
+            <button class="sound-toggle" onclick="openManualLesson()" title="درسنامه راهنما">📖</button>
+            <button class="sound-toggle" id="soundBtn" onclick="toggleSound()" title="صدا">🔊</button>
+        </div>
+    </div>
+
+    <div class="game-container">
+
+        <!-- صفحه ۱: خوش‌آمدگویی و ورود نام -->
+        <div id="startScreen" class="screen active">
+            <div class="welcome-box">
+                <div class="hero-icons">🐸🍕🧮</div>
+                <h1 class="game-title">ماجراجویی ضرب عدد در کسر</h1>
+                <p class="subtitle">فصل ۲ ریاضی چهارم دبستان / درس «ضرب عدد در کسر»</p>
+                
+                <div style="background:#f8f9fa; padding:12px; border-radius:15px; margin:10px auto; max-width:500px; font-size:0.95rem; line-height:1.7;">
+                    <strong>مرحله ۱:</strong> با قورباغه دانا روی محور اعداد بپر و جمع‌های تکراری را کشف کن!<br>
+                    <strong>مرحله ۲:</strong> وارد کارگاه پیتزا و کاشی‌کاری شو و سفارش‌ها را رنگ‌آمیزی کن!
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="playerNameInput" class="name-input" placeholder="نام و نام خانوادگی خودت را بنویس..." maxlength="30">
+                </div>
+
+                <button class="btn" onclick="startGame()">شروع بازی و یادگیری 🚀</button>
+            </div>
+        </div>
+
+        <!-- صفحه ۲: محیط اصلی بازی -->
+        <div id="gameScreen" class="screen">
+            <div class="status-bar">
+                <span id="playerDisplay" style="font-weight:bold;">👤 دانش‌آموز</span>
+                <span id="stageBadge" class="stage-pill">مرحله ۱: قورباغه جهنده</span>
+                <span id="questionCounter" style="font-weight:bold; color:var(--purple);">سوال ۱ از ۱۰</span>
+                <span id="scoreDisplay" class="score-pill">⭐ امتیاز: ۰</span>
+            </div>
+
+            <div id="reviewBanner" style="display:none; background:#ffeaa7; color:#d63031; padding:8px; border-radius:12px; text-align:center; font-weight:bold; margin-bottom:10px;">
+                🔄 حالت جبران اشتباهات: با دقت دوباره حل کن تا امتیاز کامل بگیری!
+            </div>
+
+            <div class="math-prompt" id="questionPrompt">
+                <!-- متن سوال اینجا قرار می‌گیرد -->
+            </div>
+
+            <!-- بخش مرحله اول: قورباغه جهنده -->
+            <div id="stage1Area" style="display:none;">
+                <div class="pond-area">
+                    <div class="repeated-addition-box" id="additionDisplay">
+                        آماده پرش روی محور! 🐸
+                    </div>
+                    <svg id="numberLineSvg" width="100%" height="155" viewBox="0 0 600 155"></svg>
+                </div>
+
+                <div class="frog-controls">
+                    <div class="control-card">
+                        <div>طول هر پرش (کسر):</div>
+                        <div class="counter-btns">
+                            <button class="circle-btn" onclick="changeStepNum(-1)">-</button>
+                            <span id="stepFracDisplay" style="font-weight:bold; font-size:1.2rem; min-width:50px; direction: ltr; display: inline-block;"></span>
+                            <button class="circle-btn" onclick="changeStepNum(1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="control-card">
+                        <div>تعداد پرش‌ها (ضرب):</div>
+                        <div class="counter-btns">
+                            <button class="circle-btn" onclick="changeJumpCount(-1)">-</button>
+                            <span id="jumpCountDisplay" style="font-weight:bold; font-size:1.2rem; min-width:40px; direction: ltr; display: inline-block;">۱</span>
+                            <button class="circle-btn" onclick="changeJumpCount(1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin-top:15px;">
+                    <button class="btn btn-secondary" onclick="animateFrogJump()">تست پرش قورباغه 🐸</button>
+                    <button class="btn" onclick="checkStage1Answer()">ثبت پاسخ نهایی ✅</button>
+                </div>
+            </div>
+
+            <!-- بخش مرحله دوم: کاشی‌کاری و پیتزاسازی -->
+            <div id="stage2Area" style="display:none;">
+                <div class="kitchen-area">
+                    <div id="paletteSection">
+                        <div style="font-size:0.9rem; margin-bottom:5px; color:#555;">🎨 رنگ دلخواهت را انتخاب کن و روی خانه‌ها بزن:</div>
+                        <div class="palette-bar" id="paletteBar">
+                            <div class="color-swatch selected" style="background:#FF6B6B;" data-color="#FF6B6B" onclick="selectColor(this)"></div>
+                            <div class="color-swatch" style="background:#4ECDC4;" data-color="#4ECDC4" onclick="selectColor(this)"></div>
+                            <div class="color-swatch" style="background:#FFE66D;" data-color="#FFE66D" onclick="selectColor(this)"></div>
+                            <div class="color-swatch" style="background:#A29BFE;" data-color="#A29BFE" onclick="selectColor(this)"></div>
+                            <div class="color-swatch" style="background:#ffffff; display:flex; align-items:center; justify-content:center; font-size:1.1rem;" data-color="#ffffff" onclick="selectColor(this)" title="پاک‌کن">🧹</div>
+                        </div>
+                    </div>
+
+                    <div class="shape-canvas" id="shapeCanvas">
+                        <!-- شکل هندسی، پیتزا یا محور اعداد اینجا ساخته می‌شود -->
+                    </div>
+
+                    <!-- بخش ساخت عبارت برای سوالات تشخیص از روی شکل یا محور -->
+                    <div id="equationBuilderSection" style="display:none;">
+                        <div id="builderPromptLabel" style="font-size:0.95rem; color:var(--purple); font-weight:bold; margin-bottom: 5px;">عبارت ضربِ این شکل را کامل کن:</div>
+                        <div class="equation-builder">
+                            <select id="eqMultiplier" class="num-select"></select>
+                            <span>×</span>
+                            <div class="fraction">
+                                <select id="eqNum" class="num-select" style="margin-bottom:4px;"></select>
+                                <div style="width:100%; height:3px; background:var(--dark);"></div>
+                                <select id="eqDen" class="num-select" style="margin-top:4px;"></select>
+                            </div>
+                            <span>=</span>
+                            <div class="fraction">
+                                <select id="eqResNum" class="num-select" style="margin-bottom:4px;"></select>
+                                <div style="width:100%; height:3px; background:var(--dark);"></div>
+                                <select id="eqResDen" class="num-select" style="margin-top:4px;"></select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:15px;">
+                        <button class="btn" id="stage2SubmitBtn" onclick="checkStage2Answer()">بررسی و تحویل سفارش 🍕✅</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحه ۳: کارنامه جامع و تحلیلی -->
+        <div id="reportScreen" class="screen">
+            <div class="report-header">
+                <div style="font-size:3rem;">🏆</div>
+                <h2 style="margin:5px 0;">کارنامه جامع و تحلیلی عملکرد</h2>
+                <p id="reportStudentName" style="margin:0; font-size:1.1rem; opacity:0.95;"></p>
+                <div style="margin-top:8px; font-size:0.85rem; background:rgba(255,255,255,0.2); display:inline-block; padding:4px 12px; border-radius:15px;">
+                    آموزگار: فائزه مشرفی
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div>امتیاز کل</div>
+                    <div class="stat-val" id="repTotalScore">۰</div>
+                </div>
+                <div class="stat-box">
+                    <div>پاسخ‌های درست</div>
+                    <div class="stat-val" id="repCorrectCount" style="color:var(--success);">۰ از ۱۰</div>
+                </div>
+                <div class="stat-box">
+                    <div>درصد تسلط</div>
+                    <div class="stat-val" id="repPercent">۰٪</div>
+                </div>
+            </div>
+
+            <!-- تحلیل مهارت‌ها -->
+            <div style="background:#f8f9fa; padding:15px; border-radius:15px; border:2px solid #e9ecef;">
+                <h3 style="margin-top:0; font-size:1.05rem; color:var(--purple);">📊 تحلیل یادگیری بر اساس اهداف کتاب:</h3>
+                
+                <div class="skill-bar-container">
+                    <div style="display:flex; justify-content:space-between; font-size:0.9rem;">
+                        <span>🐸 مرحله ۱: درک ضرب روی محور اعداد (صفحه ۳۸)</span>
+                        <span id="skill1Text">۰٪</span>
+                    </div>
+                    <div class="progress-bg"><div id="skill1Bar" class="progress-fill" style="width:0%"></div></div>
+                </div>
+
+                <div class="skill-bar-container">
+                    <div style="display:flex; justify-content:space-between; font-size:0.9rem;">
+                        <span>🍕 مرحله ۲: مدل‌سازی و تشخیص شکل‌های کسری (صفحه ۳۸ و ۳۹)</span>
+                        <span id="skill2Text">۰٪</span>
+                    </div>
+                    <div class="progress-bg"><div id="skill2Bar" class="progress-fill" style="width:0%"></div></div>
+                </div>
+
+                <p id="teacherComment" style="background:white; padding:10px; border-radius:10px; font-size:0.95rem; margin-bottom:0; border-right:4px solid var(--secondary);"></p>
+            </div>
+
+            <!-- بخش مرور اشتباهات -->
+            <div id="mistakesSection" class="mistake-list" style="display:none;">
+                <h3 style="margin-top:0; color:var(--danger); font-size:1.05rem;">🔍 سوالات نیازمند تمرین مجدد:</h3>
+                <div id="mistakesContainer"></div>
+                <div style="text-align:center; margin-top:12px;">
+                    <button class="btn btn-warning" onclick="startMistakeReview()">شروع حل دوباره اشتباهات 🔄</button>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:20px;">
+                <button class="btn btn-purple" onclick="location.reload()">بازی مجدد از ابتدا 🔁</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- مودال درسنامه و بازخورد -->
+    <div class="modal-overlay" id="feedbackModal">
+        <div class="modal-card">
+            <span class="emoji-burst" id="modalEmoji">🎉</span>
+            <h2 id="modalTitle" style="margin:5px 0; color:var(--purple);">آفرین!</h2>
+            <p id="modalMessage" style="font-size:1.05rem; line-height:1.6;"></p>
+            
+            <div id="lessonContainer" class="lesson-box" style="display:none;">
+                <strong style="color:var(--purple); font-size:1.05rem;">📘 درسنامه کوتاه و مهم:</strong>
+                <div id="lessonContent" style="margin-top:6px;"></div>
+            </div>
+
+            <button class="btn" id="modalActionBtn" onclick="closeModal()">ادامه بازی ⬅️</button>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================
+           ۱. موتور تولید افکت‌های صوتی (بدون نیاز به فایل)
+           ========================================== */
+        let soundEnabled = true;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playTone(freq, type, duration, delay = 0) {
+            if (!soundEnabled) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + delay);
+            osc.stop(audioCtx.currentTime + delay + duration);
+        }
+
+        function playSound(effect) {
+            if (effect === 'jump') {
+                playTone(300, 'sine', 0.15, 0);
+                playTone(550, 'sine', 0.2, 0.08);
+            } else if (effect === 'click') {
+                playTone(600, 'triangle', 0.08, 0);
+            } else if (effect === 'win') {
+                playTone(523.25, 'sine', 0.15, 0);
+                playTone(659.25, 'sine', 0.15, 0.12);
+                playTone(783.99, 'sine', 0.15, 0.24);
+                playTone(1046.50, 'sine', 0.4, 0.36);
+            } else if (effect === 'error') {
+                playTone(250, 'sawtooth', 0.25, 0);
+                playTone(190, 'sawtooth', 0.35, 0.2);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundBtn').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function toPersianDigits(n) {
+            if (n === undefined || n === null) return '';
+            const farsiDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            return n.toString().replace(/\d/g, x => farsiDigits[x]);
+        }
+
+        // تابع ساخت کسر افقی با ارقام فارسی
+        function renderFractionHTML(num, den, small = false) {
+            const cls = small ? 'fraction small' : 'fraction';
+            return `<span class="${cls}"><span class="num">${toPersianDigits(num)}</span><span class="den">${toPersianDigits(den)}</span></span>`;
+        }
+
+        // تابع کمکی برای قالب‌بندی عبارت ضرب ریاضی به‌صورت چپ‌به‌راست با ارقام فارسی
+        function renderMathExpr(multiplier, num, den, small = false) {
+            return `<span class="math-expr">${toPersianDigits(multiplier)} × ${renderFractionHTML(num, den, small)}</span>`;
+        }
+
+        // تابع ساخت عبارت جمع تکراری با خط کسری افقی، ارقام فارسی و چپ‌به‌راست
+        function renderRepeatedAdditionHTML(count, num, den) {
+            let parts = [];
+            for (let i = 0; i < count; i++) {
+                parts.push(renderFractionHTML(num, den));
+            }
+            return `<div class="math-expr">${parts.join(' + ')}</div>`;
+        }
+
+        /* ==========================================
+           ۲. بانک سوالات منطبق بر صفحات ۳۸ و ۳۹ کتاب (۱۰ سوال)
+           ========================================== */
+        const allQuestions = [
+            // مرحله ۱: قورباغه جهنده (محور اعداد - صفحه ۳۸)
+            {
+                id: 1,
+                stage: 1,
+                type: 'frog',
+                multiplier: 3,
+                num: 2,
+                den: 7,
+                promptText: 'قورباغه باید عبارت ضرب روبه‌رو را روی محور نشان دهد:',
+                lesson: `در ضرب ${renderMathExpr(3, 2, 7, true)}، عدد اول (۳) یعنی <b>تعداد پرش‌ها</b> و کسر ${renderFractionHTML(2, 7, true)} یعنی <b>اندازه هر پرش</b>. پس قورباغه باید ۳ بار و هر بار به اندازه ۲ قسمت از ۷ قسمت بپرد تا به ${renderFractionHTML(6, 7, true)} برسد. دقت کن مخرج (۷) هیچ‌وقت تغییر نمی‌کند!`
+            },
+            {
+                id: 2,
+                stage: 1,
+                type: 'frog',
+                multiplier: 4,
+                num: 2,
+                den: 9,
+                isRepeatedAdd: true,
+                promptText: 'این جمع تکراری را به ضرب تبدیل کن و قورباغه را به مقصد برسان:',
+                lesson: `وقتی کسر ${renderFractionHTML(2, 9, true)} چهار بار با خودش جمع می‌شود، به جای جمع طولانی می‌نویسیم: ${renderMathExpr(4, 2, 9, true)}. عدد ۴ در صورتِ کسر (۲) ضرب می‌شود و حاصل برابر ${renderFractionHTML(8, 9, true)} می‌شود.`
+            },
+            {
+                id: 3,
+                stage: 1,
+                type: 'frog',
+                multiplier: 3,
+                num: 1,
+                den: 5,
+                promptText: 'حاصل ضرب روبه‌رو را با پرش قورباغه روی محور پیدا کن:',
+                lesson: `در ضرب ${renderMathExpr(3, 1, 5, true)}، یعنی ۳ پرشِ یک‌پنجمی داریم. روی محور از صفر شروع می‌کنیم و ۳ خانه جلو می‌رویم تا به ${renderFractionHTML(3, 5, true)} برسیم.`
+            },
+
+            // مرحله ۲: کاشی‌کاری و پیتزاسازی
+            {
+                id: 4,
+                stage: 2,
+                mode: 'paint_pizza',
+                multiplier: 2,
+                num: 2,
+                den: 6,
+                promptText: 'سفارش مشتری 🍕 (۱): پیتزای ۶ تکه‌ای را طوری رنگ کن که ضرب روبه‌رو را نشان دهد (از ۲ رنگ مختلف استفاده کن):',
+                lesson: `برای نمایش ${renderMathExpr(2, 2, 6, true)} روی پیتزای ۶ قسمتی، باید <b>۲ دسته ۲ تایی</b> رنگ کنیم؛ مثلاً ۲ تکه با رنگ قرمز و ۲ تکه با رنگ آبی. در مجموع ${renderFractionHTML(4, 6, true)} پیتزا رنگ می‌شود.`
+            },
+            {
+                id: 5,
+                stage: 2,
+                mode: 'paint_pizza',
+                multiplier: 3,
+                num: 1,
+                den: 8,
+                promptText: 'سفارش مشتری 🍕 (۲): پیتزای ۸ تکه‌ای را طوری رنگ کن که ضرب روبه‌رو را نشان دهد (از ۳ رنگ مختلف استفاده کن):',
+                lesson: `برای نمایش ${renderMathExpr(3, 1, 8, true)} روی پیتزای ۸ قسمتی، باید <b>۳ دسته ۱ تایی</b> رنگ کنیم؛ یعنی ۳ تکه از پیتزا را هر کدام با یک رنگ مجزا رنگ‌آمیزی کن تا ${renderFractionHTML(3, 8, true)} پیتزا رنگ شود.`
+            },
+            {
+                id: 6,
+                stage: 2,
+                mode: 'paint_grid',
+                multiplier: 3,
+                num: 2,
+                den: 9,
+                promptText: 'کاشی‌کاری حیاط 🟦 (۱): جدول ۹ تایی را برای نمایش ضرب زیر رنگ‌آمیزی کن (هر دسته را با یک رنگ مجزا رنگ کن):',
+                lesson: `ضرب ${renderMathExpr(3, 2, 9, true)} یعنی ۳ گروه که در هر گروه ۲ کاشی وجود دارد. پس باید ۳ رنگ انتخاب کنی و با هر رنگ ۲ خانه را رنگ کنی (در کل ۶ خانه از ۹ خانه = ${renderFractionHTML(6, 9, true)}).`
+            },
+            {
+                id: 7,
+                stage: 2,
+                mode: 'paint_grid',
+                multiplier: 2,
+                num: 3,
+                den: 8,
+                promptText: 'کاشی‌کاری حیاط 🟦 (۲): جدول ۸ تایی را برای نمایش ضرب زیر رنگ‌آمیزی کن (هر دسته را با یک رنگ مجزا رنگ کن):',
+                lesson: `ضرب ${renderMathExpr(2, 3, 8, true)} یعنی ۲ گروه که در هر گروه ۳ کاشی وجود دارد. پس باید ۲ رنگ انتخاب کنی و با هر رنگ ۳ خانه را رنگ کنی (در کل ۶ خانه از ۸ خانه = ${renderFractionHTML(6, 8, true)}).`
+            },
+            {
+                id: 8,
+                stage: 2,
+                mode: 'identify_shape',
+                multiplier: 3,
+                num: 2,
+                den: 8,
+                colors: ['#FF6B6B', '#FF6B6B', '#FFE66D', '#FFE66D', '#4ECDC4', '#4ECDC4', '#ffffff', '#ffffff'],
+                promptText: 'کارآگاه شکل‌ها 🕵️‍♂️ (۱): به این کاشی ۸ قسمتی نگاه کن! سه رنگ مختلف (قرمز، زرد، آبی) می‌بینی. عبارت ضرب آن را بساز:',
+                lesson: `در این شکل ۸ قسمتی، <b>۳ دسته رنگی</b> وجود دارد و در هر دسته <b>۲ خانه</b> رنگ شده است. پس ضرب آن می‌شود: <span class="math-expr">${toPersianDigits(3)} × ${renderFractionHTML(2, 8, true)} = ${renderFractionHTML(6, 8, true)}</span>.`
+            },
+            {
+                id: 9,
+                stage: 2,
+                mode: 'identify_shape',
+                multiplier: 2,
+                num: 4,
+                den: 9,
+                colors: ['#FF6B6B', '#FF6B6B', '#FF6B6B', '#FF6B6B', '#4ECDC4', '#4ECDC4', '#4ECDC4', '#4ECDC4', '#ffffff'],
+                promptText: 'کارآگاه شکل‌ها 🕵️‍♂️ (۲): به این کاشی ۹ قسمتی نگاه کن! دو رنگ مختلف (قرمز و آبی) می‌بینی. عبارت ضرب آن را بساز:',
+                lesson: `در این شکل ۹ قسمتی، <b>۲ دسته رنگی</b> وجود دارد و در هر دسته <b>۴ خانه</b> رنگ شده است. پس ضرب آن می‌شود: <span class="math-expr">${toPersianDigits(2)} × ${renderFractionHTML(4, 9, true)} = ${renderFractionHTML(8, 9, true)}</span>.`
+            },
+
+            // سوال دهم (انتهای بازی): تشخیص عبارت ضرب از روی محور اعداد قورباغه
+            {
+                id: 10,
+                stage: 1,
+                mode: 'identify_axis',
+                multiplier: 4,
+                num: 2,
+                den: 10,
+                promptText: 'چالش نهایی قهرمان محورها 🐸🏆: به پرش‌های قورباغه روی محور زیر نگاه کن و عبارت ضرب مناسب آن را بنویس:',
+                lesson: `روی این محور، واحد به <b>۱۰ قسمت</b> مساوی تقسیم شده است (مخرج کسر = ۱۰). قورباغه <b>۴ پرش</b> انجام داده و در هر پرش <b>۲ خانه</b> جلو رفته است (${renderFractionHTML(2, 10, true)}) تا به ${renderFractionHTML(8, 10, true)} رسیده. پس عبارت ضرب می‌شود: <span class="math-expr">${toPersianDigits(4)} × ${renderFractionHTML(2, 10, true)} = ${renderFractionHTML(8, 10, true)}</span>.`
+            }
+        ];
+
+        /* ==========================================
+           ۳. متغیرهای وضعیت بازی
+           ========================================== */
+        let playerName = '';
+        let currentQueue = [];
+        let currentIndex = 0;
+        let score = 0;
+        let isReviewMode = false;
+        let questionResults = {};
+        let modalCallback = null;
+
+        let frogStepNum = 1;
+        let frogJumpCount = 1;
+
+        let selectedPaintColor = '#FF6B6B';
+        let cellColors = [];
+
+        /* ==========================================
+           ۴. شروع و مدیریت جریان بازی
+           ========================================== */
+        function startGame() {
+            const input = document.getElementById('playerNameInput').value.trim();
+            if (!input) {
+                alert('لطفاً ابتدا نام خودت را وارد کن تا کارنامه‌ات ساخته شود! 😊');
+                return;
+            }
+            playerName = input;
+            document.getElementById('playerDisplay').innerText = `👤 ${playerName}`;
+            
+            score = 0;
+            isReviewMode = false;
+            questionResults = {};
+            currentQueue = [...allQuestions];
+            currentIndex = 0;
+
+            playSound('win');
+            switchScreen('gameScreen');
+            loadQuestion();
+        }
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function loadQuestion() {
+            const q = currentQueue[currentIndex];
+            document.getElementById('scoreDisplay').innerText = `⭐ امتیاز: ${toPersianDigits(score)}`;
+            document.getElementById('questionCounter').innerText = `سوال ${toPersianDigits(currentIndex + 1)} از ${toPersianDigits(currentQueue.length)}`;
+            document.getElementById('reviewBanner').style.display = isReviewMode ? 'block' : 'none';
+
+            let htmlPrompt = q.promptText;
+            if (q.isRepeatedAdd) {
+                htmlPrompt += `<div style="margin-top:10px; font-size:1.35rem; color:var(--purple);">${renderRepeatedAdditionHTML(q.multiplier, q.num, q.den)}</div>`;
+            } else if (q.mode !== 'identify_shape' && q.mode !== 'identify_axis') {
+                htmlPrompt += `<div style="margin-top:8px; font-size:1.5rem; color:var(--purple);"><span class="math-expr">${toPersianDigits(q.multiplier)} × ${renderFractionHTML(q.num, q.den)} = ؟</span></div>`;
+            }
+            document.getElementById('questionPrompt').innerHTML = htmlPrompt;
+
+            if (q.mode === 'identify_axis') {
+                document.getElementById('stageBadge').innerText = 'چالش پایانی: محور قورباغه 🐸';
+                document.getElementById('stageBadge').style.background = '#6c5ce7';
+                document.getElementById('stage1Area').style.display = 'none';
+                document.getElementById('stage2Area').style.display = 'block';
+                setupStage2(q);
+            } else if (q.stage === 1) {
+                document.getElementById('stageBadge').innerText = 'مرحله ۱: قورباغه جهنده 🐸';
+                document.getElementById('stageBadge').style.background = '#00b894';
+                document.getElementById('stage1Area').style.display = 'block';
+                document.getElementById('stage2Area').style.display = 'none';
+                setupStage1(q);
+            } else {
+                document.getElementById('stageBadge').innerText = 'مرحله ۲: کارگاه پیتزا و کاشی 🍕';
+                document.getElementById('stageBadge').style.background = '#e17055';
+                document.getElementById('stage1Area').style.display = 'none';
+                document.getElementById('stage2Area').style.display = 'block';
+                setupStage2(q);
+            }
+        }
+
+        /* ==========================================
+           ۵. منطق مرحله اول: قورباغه جهنده
+           ========================================== */
+        function setupStage1(q) {
+            frogStepNum = 1;
+            frogJumpCount = 1;
+            updateFrogControls(q);
+            drawNumberLine(q.den, 0, 1, 0);
+            document.getElementById('additionDisplay').innerHTML = 'با دکمه‌های + و - طول پرش و تعداد پرش را تنظیم کن!';
+        }
+
+        function changeStepNum(delta) {
+            const q = currentQueue[currentIndex];
+            frogStepNum = Math.max(1, Math.min(q.den - 1, frogStepNum + delta));
+            playSound('click');
+            updateFrogControls(q);
+            drawNumberLine(q.den, 0, frogStepNum, 0);
+        }
+
+        function changeJumpCount(delta) {
+            const q = currentQueue[currentIndex];
+            frogJumpCount = Math.max(1, Math.min(6, frogJumpCount + delta));
+            playSound('click');
+            updateFrogControls(q);
+            drawNumberLine(q.den, 0, frogStepNum, 0);
+        }
+
+        function updateFrogControls(q) {
+            document.getElementById('stepFracDisplay').innerHTML = renderFractionHTML(frogStepNum, q.den);
+            document.getElementById('jumpCountDisplay').innerText = toPersianDigits(frogJumpCount);
+        }
+
+        function buildNumberLineSVGMarkup(den, completedJumps, stepSize, currentFrogPos) {
+            const startX = 40;
+            const endX = 560;
+            const width = endX - startX;
+            const stepPx = width / den;
+            const lineY = 105;
+
+            let content = `
+                <line x1="${startX}" y1="${lineY}" x2="${endX + 15}" y2="${lineY}" stroke="#2d3436" stroke-width="4" stroke-linecap="round"/>
+                <polygon points="${endX + 20},${lineY} ${endX + 8},${lineY - 7} ${endX + 8},${lineY + 7}" fill="#2d3436"/>
+            `;
+
+            for (let j = 0; j < completedJumps; j++) {
+                const x1 = startX + (j * stepSize * stepPx);
+                const x2 = startX + ((j + 1) * stepSize * stepPx);
+                if (x2 <= endX + stepPx) {
+                    const midX = (x1 + x2) / 2;
+                    const arcHeight = 45;
+                    content += `
+                        <path d="M ${x1} ${lineY} Q ${midX} ${lineY - arcHeight * 2} ${x2} ${lineY}" 
+                              fill="none" stroke="#0984e3" stroke-width="3.5" stroke-dasharray="6,3"/>
+                        <polygon points="${x2},${lineY - 2} ${x2 - 8},${lineY - 12} ${x2 + 2},${lineY - 12}" fill="#0984e3"/>
+                    `;
+                }
+            }
+
+            for (let i = 0; i <= den; i++) {
+                const x = startX + i * stepPx;
+                const isMain = (i === 0 || i === den);
+                content += `
+                    <line x1="${x}" y1="${lineY - (isMain ? 12 : 7)}" x2="${x}" y2="${lineY + (isMain ? 12 : 7)}" 
+                          stroke="${isMain ? '#d63031' : '#2d3436'}" stroke-width="${isMain ? 3.5 : 2}"/>
+                `;
+                if (i === 0) {
+                    content += `<text x="${x}" y="${lineY + 32}" text-anchor="middle" font-size="16" font-weight="bold" fill="#d63031">۰</text>`;
+                } else if (i === den) {
+                    content += `<text x="${x}" y="${lineY + 32}" text-anchor="middle" font-size="16" font-weight="bold" fill="#d63031">۱</text>`;
+                } else {
+                    content += `
+                        <text x="${x}" y="${lineY + 23}" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">${toPersianDigits(i)}</text>
+                        <line x1="${x - 6}" y1="${lineY + 27}" x2="${x + 6}" y2="${lineY + 27}" stroke="#2d3436" stroke-width="1.5"/>
+                        <text x="${x}" y="${lineY + 39}" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">${toPersianDigits(den)}</text>
+                    `;
+                }
+            }
+
+            const frogX = Math.min(endX + 10, startX + currentFrogPos * stepPx);
+            content += `<text x="${frogX}" y="${lineY - 12}" text-anchor="middle" font-size="32">🐸</text>`;
+
+            return content;
+        }
+
+        function drawNumberLine(den, completedJumps, stepSize, currentFrogPos) {
+            const svg = document.getElementById('numberLineSvg');
+            svg.innerHTML = buildNumberLineSVGMarkup(den, completedJumps, stepSize, currentFrogPos);
+        }
+
+        function animateFrogJump() {
+            const q = currentQueue[currentIndex];
+            let jump = 0;
+            const addBox = document.getElementById('additionDisplay');
+            addBox.innerHTML = '';
+
+            const interval = setInterval(() => {
+                jump++;
+                playSound('jump');
+                const pos = jump * frogStepNum;
+                drawNumberLine(q.den, jump, frogStepNum, pos);
+
+                let parts = [];
+                for (let k = 0; k < jump; k++) {
+                    parts.push(renderFractionHTML(frogStepNum, q.den));
+                }
+                addBox.innerHTML = parts.join(' + ') + ` = ${renderFractionHTML(pos, q.den)}`;
+
+                if (jump >= frogJumpCount) {
+                    clearInterval(interval);
+                }
+            }, 450);
+        }
+
+        function checkStage1Answer() {
+            const q = currentQueue[currentIndex];
+            const isCorrect = (frogStepNum === q.num && frogJumpCount === q.multiplier);
+            handleAnswerEvaluation(isCorrect, q);
+        }
+
+        /* ==========================================
+           ۶. منطق مرحله دوم و تشخیص عبارت از روی شکل/محور
+           ========================================== */
+        function setupStage2(q) {
+            const canvas = document.getElementById('shapeCanvas');
+            const paletteSec = document.getElementById('paletteSection');
+            const eqSec = document.getElementById('equationBuilderSection');
+            const submitBtn = document.getElementById('stage2SubmitBtn');
+            const builderLabel = document.getElementById('builderPromptLabel');
+            cellColors = new Array(q.den).fill('#ffffff');
+
+            if (q.mode === 'paint_pizza') {
+                paletteSec.style.display = 'block';
+                eqSec.style.display = 'none';
+                submitBtn.innerText = 'بررسی و تحویل سفارش 🍕✅';
+                renderPizzaSvg(q.den, cellColors, true);
+            } else if (q.mode === 'paint_grid') {
+                paletteSec.style.display = 'block';
+                eqSec.style.display = 'none';
+                submitBtn.innerText = 'بررسی و تحویل سفارش 🟦✅';
+                renderGridBoard(q.den, cellColors, true);
+            } else if (q.mode === 'identify_shape') {
+                paletteSec.style.display = 'none';
+                eqSec.style.display = 'block';
+                builderLabel.innerText = 'عبارت ضربِ این شکل را کامل کن:';
+                submitBtn.innerText = 'ثبت عبارت ضرب ✅';
+                cellColors = [...q.colors];
+                renderGridBoard(q.den, cellColors, false);
+                populateEquationSelects();
+            } else if (q.mode === 'identify_axis') {
+                paletteSec.style.display = 'none';
+                eqSec.style.display = 'block';
+                builderLabel.innerText = 'عبارت ضربِ پرش‌های قورباغه روی محور را کامل کن:';
+                submitBtn.innerText = 'ثبت عبارت ضرب ✅';
+                const markup = buildNumberLineSVGMarkup(q.den, q.multiplier, q.num, q.multiplier * q.num);
+                canvas.innerHTML = `
+                    <div style="width:100%; background:linear-gradient(180deg, #e3fafc 0%, #c5f6fa 100%); border-radius:18px; padding:10px 5px; border:2px solid #66d9e8;">
+                        <svg width="100%" height="155" viewBox="0 0 600 155">${markup}</svg>
+                    </div>
+                `;
+                populateEquationSelects();
+            }
+        }
+
+        function selectColor(el) {
+            document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedPaintColor = el.getAttribute('data-color');
+            playSound('click');
+        }
+
+        function renderPizzaSvg(slices, colorsArr, interactive) {
+            const canvas = document.getElementById('shapeCanvas');
+            const cx = 110, cy = 110, r = 95;
+            let paths = '';
+
+            for (let i = 0; i < slices; i++) {
+                const startAngle = (i * 2 * Math.PI) / slices - Math.PI / 2;
+                const endAngle = ((i + 1) * 2 * Math.PI) / slices - Math.PI / 2;
+                const x1 = cx + r * Math.cos(startAngle);
+                const y1 = cy + r * Math.sin(startAngle);
+                const x2 = cx + r * Math.cos(endAngle);
+                const y2 = cy + r * Math.sin(endAngle);
+
+                const clickAttr = interactive ? `onclick="paintPizzaSlice(${i})" style="cursor:pointer;"` : '';
+                paths += `
+                    <path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z" 
+                          fill="${colorsArr[i]}" stroke="#e17055" stroke-width="3" ${clickAttr}/>
+                `;
+            }
+
+            canvas.innerHTML = `
+                <svg width="220" height="220" viewBox="0 0 220 220">
+                    <circle cx="${cx}" cy="${cy}" r="${r + 6}" fill="#fab1a0" stroke="#d63031" stroke-width="3"/>
+                    ${paths}
+                </svg>
+            `;
+        }
+
+        function paintPizzaSlice(index) {
+            cellColors[index] = selectedPaintColor;
+            playSound('click');
+            renderPizzaSvg(cellColors.length, cellColors, true);
+        }
+
+        function renderGridBoard(totalCells, colorsArr, interactive) {
+            const canvas = document.getElementById('shapeCanvas');
+            const cols = totalCells === 9 ? 3 : 4;
+            let html = `<div class="grid-board" style="grid-template-columns: repeat(${cols}, 1fr);">`;
+            
+            for (let i = 0; i < totalCells; i++) {
+                const clickAttr = interactive ? `onclick="paintGridCell(${i})"` : '';
+                html += `<div class="grid-cell" style="background:${colorsArr[i]};" ${clickAttr}></div>`;
+            }
+            html += `</div>`;
+            canvas.innerHTML = html;
+        }
+
+        function paintGridCell(index) {
+            cellColors[index] = selectedPaintColor;
+            playSound('click');
+            renderGridBoard(cellColors.length, cellColors, true);
+        }
+
+        function populateEquationSelects() {
+            const ids = ['eqMultiplier', 'eqNum', 'eqDen', 'eqResNum', 'eqResDen'];
+            ids.forEach(id => {
+                const sel = document.getElementById(id);
+                sel.innerHTML = '<option value="">؟</option>';
+                for (let i = 1; i <= 10; i++) {
+                    sel.innerHTML += `<option value="${i}">${toPersianDigits(i)}</option>`;
+                }
+            });
+        }
+
+        function checkStage2Answer() {
+            const q = currentQueue[currentIndex];
+            let isCorrect = false;
+
+            if (q.mode === 'paint_pizza' || q.mode === 'paint_grid') {
+                const colorCounts = {};
+                cellColors.forEach(c => {
+                    if (c !== '#ffffff') {
+                        colorCounts[c] = (colorCounts[c] || 0) + 1;
+                    }
+                });
+                const groups = Object.values(colorCounts);
+                if (groups.length === q.multiplier && groups.every(count => count === q.num)) {
+                    isCorrect = true;
+                }
+            } else if (q.mode === 'identify_shape' || q.mode === 'identify_axis') {
+                const m = parseInt(document.getElementById('eqMultiplier').value);
+                const n = parseInt(document.getElementById('eqNum').value);
+                const d = parseInt(document.getElementById('eqDen').value);
+                const rn = parseInt(document.getElementById('eqResNum').value);
+                const rd = parseInt(document.getElementById('eqResDen').value);
+
+                if (m === q.multiplier && n === q.num && d === q.den && rn === (q.multiplier * q.num) && rd === q.den) {
+                    isCorrect = true;
+                }
+            }
+
+            handleAnswerEvaluation(isCorrect, q);
+        }
+
+        /* ==========================================
+           ۷. ارزیابی پاسخ، درسنامه و کارنامه تحلیلی
+           ========================================== */
+        function handleAnswerEvaluation(isCorrect, q) {
+            const modal = document.getElementById('feedbackModal');
+            const emoji = document.getElementById('modalEmoji');
+            const title = document.getElementById('modalTitle');
+            const msg = document.getElementById('modalMessage');
+            const lessonBox = document.getElementById('lessonContainer');
+            const lessonContent = document.getElementById('lessonContent');
+            const actionBtn = document.getElementById('modalActionBtn');
+
+            if (isCorrect) {
+                playSound('win');
+                const emojis = ['🎉', '🌟', '🥳', '👏', '🏆'];
+                emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                title.innerText = `آفرین ${playerName} عزیز! عالی بود!`;
+                title.style.color = 'var(--success)';
+                msg.innerText = 'پاسخت کاملاً درست بود و مفهوم را به خوبی یاد گرفتی.';
+                lessonBox.style.display = 'none';
+                actionBtn.innerText = 'سوال بعدی ⬅️';
+
+                if (!questionResults[q.id]) {
+                    score += isReviewMode ? 15 : 20;
+                }
+                questionResults[q.id] = true;
+            } else {
+                playSound('error');
+                emoji.innerText = '🤔💡';
+                title.innerText = 'اشکالی نداره، با هم یاد می‌گیریم!';
+                title.style.color = 'var(--danger)';
+                msg.innerText = 'پاسخت نیاز به اصلاح داشت. درسنامه زیر را با دقت بخوان تا در کارنامه بتوانی دوباره حلش کنی:';
+                lessonBox.style.display = 'block';
+                lessonContent.innerHTML = q.lesson;
+                actionBtn.innerText = 'متوجه شدم، ادامه بده 📖';
+
+                if (questionResults[q.id] === undefined) {
+                    questionResults[q.id] = false;
+                }
+            }
+
+            modalCallback = () => {
+                currentIndex++;
+                if (currentIndex < currentQueue.length) {
+                    loadQuestion();
+                } else {
+                    showFinalReport();
+                }
+            };
+
+            modal.classList.add('active');
+        }
+
+        function openManualLesson() {
+            const q = currentQueue[currentIndex];
+            if (!q) return;
+            const modal = document.getElementById('feedbackModal');
+            document.getElementById('modalEmoji').innerText = '📘';
+            document.getElementById('modalTitle').innerText = 'راهنمای آموزشی این سوال';
+            document.getElementById('modalTitle').style.color = 'var(--purple)';
+            document.getElementById('modalMessage').innerText = 'نکته زیر به تو کمک می‌کند تا پاسخ درست را پیدا کنی:';
+            document.getElementById('lessonContainer').style.display = 'block';
+            document.getElementById('lessonContent').innerHTML = q.lesson;
+            document.getElementById('modalActionBtn').innerText = 'بازگشت به سوال 🔙';
+            modalCallback = null;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('feedbackModal').classList.remove('active');
+            if (modalCallback) {
+                modalCallback();
+            }
+        }
+
+        function showFinalReport() {
+            switchScreen('reportScreen');
+            playSound('win');
+
+            document.getElementById('reportStudentName').innerText = `دانش‌آموز پرتلاش: ${playerName}`;
+            document.getElementById('repTotalScore').innerText = toPersianDigits(score);
+
+            const total = allQuestions.length;
+            const correctCount = Object.values(questionResults).filter(v => v === true).length;
+            const percent = Math.round((correctCount / total) * 100);
+
+            document.getElementById('repCorrectCount').innerText = `${toPersianDigits(correctCount)} از ${toPersianDigits(total)}`;
+            document.getElementById('repPercent').innerText = `${toPersianDigits(percent)}٪`;
+
+            const stage1Qs = allQuestions.filter(q => q.stage === 1);
+            const stage1Correct = stage1Qs.filter(q => questionResults[q.id] === true).length;
+            const s1Pct = Math.round((stage1Correct / stage1Qs.length) * 100);
+
+            const stage2Qs = allQuestions.filter(q => q.stage === 2);
+            const stage2Correct = stage2Qs.filter(q => questionResults[q.id] === true).length;
+            const s2Pct = Math.round((stage2Correct / stage2Qs.length) * 100);
+
+            document.getElementById('skill1Text').innerText = `${toPersianDigits(s1Pct)}٪`;
+            document.getElementById('skill1Bar').style.width = `${s1Pct}%`;
+
+            document.getElementById('skill2Text').innerText = `${toPersianDigits(s2Pct)}٪`;
+            document.getElementById('skill2Bar').style.width = `${s2Pct}%`;
+
+            const commentEl = document.getElementById('teacherComment');
+            if (percent === 100) {
+                commentEl.innerHTML = `🌟 <b>توصیه آموزگار (خانم علیزاده):</b> فوق‌العاده بود ${playerName} جان! تو هم مفهوم پرش روی محور و هم مدل‌سازی روی شکل را به طور کامل یاد گرفتی و آماده یادگیری مسائل صفحه‌های بعدی هستی.`;
+            } else if (percent >= 50) {
+                commentEl.innerHTML = `👏 <b>توصیه آموزگار (خانم علیزاده):</b> تلاش بسیار خوبی داشتی ${playerName} عزیز! برای اینکه نمره‌ات ۱۰۰٪ شود، حتماً روی دکمه <b>«حل دوباره اشتباهات»</b> در پایین بزن و سوالاتی که اشتباه زدی را یک بار دیگر حل کن.`;
+            } else {
+                commentEl.innerHTML = `💪 <b>توصیه آموزگار (خانم علیزاده):</b> نگران نباش ${playerName} جان! یادگیری با تمرین اتفاق می‌افتد. دکمه <b>«حل دوباره اشتباهات»</b> را بزن تا با کمک راهنمای بازی، تمام سوالات را درست حل کنی.`;
+            }
+
+            const wrongQuestions = allQuestions.filter(q => questionResults[q.id] === false);
+            const mistakesSection = document.getElementById('mistakesSection');
+            const mistakesContainer = document.getElementById('mistakesContainer');
+
+            if (wrongQuestions.length > 0) {
+                mistakesSection.style.display = 'block';
+                mistakesContainer.innerHTML = '';
+                wrongQuestions.forEach(wq => {
+                    const stageLabel = wq.stage === 1 ? 'مرحله ۱ (محور اعداد)' : 'مرحله ۲ (شکل کسری)';
+                    mistakesContainer.innerHTML += `
+                        <div class="mistake-item">
+                            <div>
+                                <strong>سوال ${toPersianDigits(wq.id)}</strong> - <span style="font-size:0.85rem; color:#636e72;">${stageLabel}</span>
+                                <div style="font-size:0.95rem; margin-top:4px;">عبارت: ${renderMathExpr(wq.multiplier, wq.num, wq.den, true)}</div>
+                            </div>
+                            <span style="color:var(--danger); font-weight:bold;">نیازمند تمرین ❌</span>
+                        </div>
+                    `;
+                });
+            } else {
+                mistakesSection.style.display = 'none';
+            }
+        }
+
+        function startMistakeReview() {
+            const wrongQuestions = allQuestions.filter(q => questionResults[q.id] === false);
+            if (wrongQuestions.length === 0) return;
+
+            isReviewMode = true;
+            currentQueue = [...wrongQuestions];
+            currentIndex = 0;
+            switchScreen('gameScreen');
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>
